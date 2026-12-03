@@ -17,6 +17,7 @@ cambia en lo que mira.
 Etiqueta tóxica: `target >= umbral`. Falsos positivos para el análisis local: `target < 0.1`.
 
 ## Estructura
+```
 ├── data/ # datos descargados y divisiones
 ├── notebooks/ # análisis, se ejecutan en orden
 ├── outputs/ # modelos, predicciones, tablas y figuras generadas
@@ -29,7 +30,7 @@ Etiqueta tóxica: `target >= umbral`. Falsos positivos para el análisis local: 
 │ └── mitigate.py # reponderado y aumento contrafactual
 ├── README.md
 └── requirements.txt
-
+```
 
 ## Instalación
 
@@ -75,8 +76,3 @@ Todos los comandos se lanzan desde la raíz del repositorio.
 | 4 | `04_mitigation_results` | Base, reponderado, aumento y ambos: coste y beneficio |
 | 5 | `05_mitigated_rw_explainability_analysis` | Mismo análisis de explicabilidad en el modelo reponderado |
 | 6 | `06_paired_explainability` | Mismos 36 falsos positivos del base, comparados con el reponderado |
-
-
-## Autor
-
-Ignacio Viadero Canduela, Máster en Ética y Explicabilidad (XAI).
