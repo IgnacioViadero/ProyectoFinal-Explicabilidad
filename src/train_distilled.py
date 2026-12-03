@@ -11,12 +11,14 @@ p.add_argument("--epochs", type=int, default=2)
 p.add_argument("--bs", type=int, default=32)
 p.add_argument("--lr", type=float, default=3e-5)
 p.add_argument("--max_len", type=int, default=128)
-p.add_argument("--weights_col", default=None)   # para la mitigación (paso 6)
+p.add_argument("--weights_col", default=None)
+p.add_argument("--train_file", default="data/train.parquet")
 a = p.parse_args()
+tr = pd.read_parquet(a.train_file)
 
 torch.manual_seed(42); np.random.seed(42)
 dev = "cuda" if torch.cuda.is_available() else "cpu"
-tr = pd.read_parquet("data/train.parquet")
+tr = pd.read_parquet(a.train_file)
 if a.n_train < len(tr):
     tr = tr.sample(a.n_train, random_state=42)
 va = pd.read_parquet("data/val.parquet")
@@ -68,6 +70,7 @@ for ep in range(a.epochs):
     va["pred"] = predict(va)
     print(f"== epoch {ep} | val spearman {spearmanr(va['target'], va['pred'])[0]:.4f}", flush=True)
 
+va.to_parquet(f"outputs/{a.name}_val_preds.parquet")
 te["pred"] = predict(te)
 te.to_parquet(f"outputs/{a.name}_test_preds.parquet")
 model.save_pretrained(f"outputs/{a.name}_model"); tok.save_pretrained(f"outputs/{a.name}_model")

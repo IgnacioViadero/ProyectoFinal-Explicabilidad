@@ -1,2 +1,9 @@
 data/
 outputs/debug_model/
+outputs/distilbert_base_model/
+outputs/distilbert_aug_model/
+outputs/distilbert_both_model/
+outputs/distilbert_rw_model/
+outputs/*parquet
+outputs/*log
+outputs/*csv
